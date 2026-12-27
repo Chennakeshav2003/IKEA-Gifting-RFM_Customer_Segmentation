@@ -15,16 +15,3 @@ learning resources.
 The IKEA Gifting name in the tutorial is a fictional project scenario. This
 repository is not affiliated with or endorsed by Inter IKEA Systems B.V. or
 the real IKEA business.
-
-Do not copy the tutorial creator's README, prerequisite guide, branding assets,
-or other resources into this repository as if they were your own. Confirm
-redistribution permissions before publishing tutorial-provided files or a
-substantially unchanged derivative dashboard. Keep creator credits visible.
-
-## My own contribution
-
-Before making this repository public, fill in this section accurately:
-
-- Work I personally completed: [describe what you ran, built, tested, or changed]
-- Changes I made beyond the tutorial: [list genuine modifications, or say "None yet"]
-- Validation I performed: [describe checks and results]
