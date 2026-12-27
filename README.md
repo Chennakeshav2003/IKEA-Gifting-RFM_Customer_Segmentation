@@ -158,8 +158,6 @@ By completing this practice project, I practised:
 
 This is a **learning project recreated for practice** while following the end-to-end tutorial by **Mansi Goel**. Credit and thanks to Mansi Goel for the tutorial guidance and project walkthrough. The implementation and files in this repository are shared as my learning exercise; please refer to the original tutorial for the teaching material.
 
-YouTube: https://www.youtube.com/@Mansi.goel.offical
-
 ## Disclaimer
 
 This is an educational portfolio/practice project. “IKEA Gifting” is a fictional scenario and does not represent the real IKEA business. Any dashboard figures are derived from the public dataset and this project's processing choices; they are not real company results. The project should not be interpreted as an official IKEA analysis.
