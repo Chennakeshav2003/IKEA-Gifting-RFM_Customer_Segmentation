@@ -1,135 +1,155 @@
-# IKEA Gifting — Customer Analytics & RFM Segmentation
+# IKEA Gifting — E-commerce Customer Analytics & RFM Segmentation
 
-> **Tutorial-guided learning project** using SQL Server, Python (pandas), and Power BI.  
-> This repository is a recreation/learning exercise based on Mansi Goel's end-to-end analytics tutorial. It is not an original project design.
+An end-to-end **practice / tutorial recreation project** exploring customer behaviour and retention using **SQL Server, Python (Pandas), and Power BI**.
 
-## Repository description (GitHub)
+> **Project context:** “IKEA Gifting” is a fictional business scenario used for this learning project. This repository is not affiliated with, endorsed by, or representative of IKEA.
 
-**Suggested description:**  
-`Tutorial-guided e-commerce customer analytics project using SQL Server, Python (Pandas), RFM segmentation, and Power BI.`
+## Project at a glance
 
-**Suggested topics:**  
-`sql-server` `python` `pandas` `power-bi` `rfm-analysis` `customer-segmentation` `customer-analytics` `data-cleaning` `jupyter-notebook` `portfolio-project`
+The project follows a typical data analytics workflow: understand a business problem, prepare and clean raw transaction data, analyse customer purchasing behaviour, segment customers using RFM, and present the results in an interactive Power BI dashboard.
 
-## Project overview
+**Main learning objectives**
+- Practise importing, exploring, cleaning, and validating transactional data in SQL Server.
+- Use Python and Pandas to calculate customer-level metrics.
+- Understand and implement Recency, Frequency, and Monetary (RFM) analysis.
+- Translate analytical results into customer segments and business-friendly visuals.
+- Build an interactive Power BI report.
 
-This project follows an end-to-end analytics workflow for a fictional gifting/e-commerce business scenario:
+## Dashboard preview
 
-1. Define the business problem and analysis questions.
-2. Import, combine, inspect, and clean Online Retail II transactions in SQL Server.
-3. Calculate customer Recency, Frequency, and Monetary value in Python.
-4. Score and group customers into RFM segments and apply a 90-day inactivity flag.
-5. Present customer and revenue trends in a multi-page Power BI report.
+### Business Overview
 
-The business name and tutorial framing are part of the learning resource. This project is not affiliated with or endorsed by IKEA.
+![Business Overview dashboard](assets/business-overview.png)
 
-## Tools
+This page presents a high-level view of customer and revenue performance, with filters for time, country, customer segment, and churn status.
 
-- Microsoft SQL Server Express
-- SQL Server Management Studio (SSMS)
-- Python 3
-- pandas and NumPy
-- Jupyter Notebook
-- Power BI Desktop
-- DAX
+### RFM Analysis
+
+![RFM Analysis dashboard](assets/rfm-analysis.png)
+
+This page focuses on customer segments, segment-level performance, RFM score summaries, and churn trends.
+
+## What is RFM segmentation?
+
+**RFM** is a customer analysis method that groups customers according to three dimensions of their purchasing history. It helps a business understand customer value and decide how to prioritise retention and marketing activity.
+
+| Dimension | What it measures | Typical interpretation |
+|---|---|---|
+| **Recency (R)** | How recently a customer made a purchase | A more recent purchase generally indicates stronger current engagement. |
+| **Frequency (F)** | How often a customer purchased during the analysis period | More purchases generally indicate repeat-purchase behaviour. |
+| **Monetary (M)** | How much a customer spent during the analysis period | Higher spend indicates greater historical monetary contribution. |
+
+### How the RFM scores work
+
+1. Choose a **snapshot date** for the analysis.
+2. Calculate one RFM row per customer:
+   - **Recency:** days between the customer's most recent purchase and the snapshot date.
+   - **Frequency:** number of distinct purchase invoices/orders (based on the project's transaction definition).
+   - **Monetary:** total customer spend, usually calculated as `Quantity × Unit Price` for eligible sales rows.
+3. Divide customers into score bands, commonly from **1 to 5** for each dimension.
+4. Combine the three scores (for example, `R=5, F=5, M=5`) and apply segment rules.
+5. Use the segments to guide possible business actions.
+
+**Important scoring detail:** Recency is reverse-scored: a lower number of days since the last purchase should receive a higher Recency score. Frequency and Monetary are usually scored in the opposite direction: higher values receive higher scores. Exact quantile boundaries and segment rules depend on the implementation in the notebook.
+
+### Customer segments used in this project
+
+The report uses the following segment labels. These are rule-based groups created from RFM behaviour; they are not machine-learning predictions.
+
+| Segment | General meaning | Example action a business could consider |
+|---|---|---|
+| **Champions** | Recent, frequent, and high-spending customers | Reward loyalty and encourage advocacy. |
+| **Loyal** | Customers with strong repeat-purchase behaviour | Offer relevant cross-sell or loyalty benefits. |
+| **New** | Customers with a recent purchase but limited purchase history | Welcome them and encourage a second purchase. |
+| **At Risk** | Previously valuable or frequent customers who have not purchased recently | Consider a targeted win-back campaign. |
+| **Needs Attention** | Customers showing mixed or weakening RFM signals | Test a personalised offer or engagement message. |
+| **Lost** | Customers with long inactivity and weak recent engagement | Use low-cost reactivation tests; avoid assuming every customer can be recovered. |
+
+### Churn definition used
+
+For this exercise, a customer is flagged as churned/inactive when they have not purchased for **more than 90 days** relative to the selected analysis reference date. This is a simplified, rule-based inactivity definition for the project, not a statistically validated prediction that a customer will never return.
+
+## Tools and technologies
+
+| Tool | Role in the project |
+|---|---|
+| Microsoft SQL Server / SSMS | Data import, SQL exploration, transformation, cleaning, and validation |
+| Python | Analysis and customer-level calculations |
+| Pandas / NumPy | Data manipulation and numerical operations |
+| Jupyter Notebook | Interactive Python development |
+| Power BI Desktop | Interactive dashboard and visual reporting |
+| DAX | Measures and calculations in Power BI |
 
 ## Dataset
 
-**Online Retail II** from the UCI Machine Learning Repository:  
-https://archive.ics.uci.edu/dataset/502/online+retail+ii
+The project uses the **Online Retail II** dataset from the UCI Machine Learning Repository.
 
-The source contains anonymized transaction records from a UK-based online retailer. The dataset is licensed CC BY 4.0 according to UCI. See [`data/README.md`](data/README.md) for download, local folder, and export instructions.
+- Dataset page: https://archive.ics.uci.edu/dataset/502/online+retail+ii
+- The data contains anonymised online retail transactions from a UK-based non-store retailer.
+- Download the original dataset directly from UCI rather than committing large raw CSV/Excel files to this repository.
 
-Raw datasets and generated Excel extracts are not committed because they are large and reproducible from the official source.
+Please review the dataset's licence and attribution requirements on the UCI page before redistributing any copy of the data.
+
+## Project workflow
+
+1. **Business understanding** — frame the customer value and retention questions.
+2. **Data import and exploration (SQL)** — load the source transaction files and inspect columns, types, nulls, unusual values, and duplicates.
+3. **Data cleaning (SQL)** — standardise dates and numeric fields, review invalid/cancelled transactions, handle missing customer identifiers, and validate row counts.
+4. **RFM analysis (Python)** — calculate Recency, Frequency, and Monetary metrics per customer.
+5. **Scoring and segmentation (Python)** — assign R/F/M scores and map customers to the segment categories.
+6. **Dashboarding (Power BI)** — present overall performance, segment comparisons, and time-based trends.
+7. **Validation** — compare totals and customer counts across SQL, Python, and Power BI before interpreting findings.
 
 ## Repository structure
 
 ```text
-.
-├── sql/
-│   └── 01_import_combine_clean_retail.sql
-├── python/
-│   └── 01_rfm_segmentation_tutorial_recreation.ipynb
-├── powerbi/
-│   └── README.md
-├── data/
-│   └── README.md
-├── docs/
-│   └── CREDITS_AND_ATTRIBUTION.md
-├── assets/
-│   └── (add your own approved screenshots here)
-├── requirements.txt
-├── .gitignore
-└── README.md
+IKEA/
+├── README.md
+├── SQLQuery(1).sql
+├── IKEA RFM Segmentation.ipynb
+├── IKEA Dash Board.pbix
+├── IKEA Dash Board.pbit
+├── IKEA Project Theme.json
+└── assets/
+    ├── business-overview.png
+    └── rfm-analysis.png
 ```
 
-## How to reproduce
+The structure above describes the key project artefacts. Your repository may contain additional files or use different folder names.
 
-### 1. Get the dataset
+## How to reproduce the project
 
-Download Online Retail II from UCI and export its two worksheets to CSV files. Follow [`data/README.md`](data/README.md).
+1. Install SQL Server Express and SQL Server Management Studio (SSMS).
+2. Download Online Retail II from the UCI dataset page linked above.
+3. Import the source data into SQL Server.
+4. Open the SQL script in SSMS and review/update database, table, and file paths to match your local setup before executing it.
+5. Export the cleaned transaction data in the format expected by the notebook.
+6. Open the Jupyter notebook and update its input file path to your local exported file.
+7. Run the notebook cells in order. Check the snapshot date, transaction definition, RFM scoring, and segment rules.
+8. Open the Power BI report and update its data source path to your local output file, then refresh.
+9. Validate that key totals and customer counts agree between the SQL output, Python results, and Power BI report.
 
-### 2. Run SQL
+**Reproducibility note:** Local file paths, SQL Server instance names, and data source settings are machine-specific and may need to be changed. Review the code and report connections before running.
 
-1. Install SQL Server Express and SSMS.
-2. Connect to your local SQL Server instance.
-3. Import both CSV files into the project database. Use the source table names expected in the SQL script, or update the script to match your import.
-4. Open and run [`sql/01_import_combine_clean_retail.sql`](sql/01_import_combine_clean_retail.sql) in order.
-5. Review row counts, failed conversions, missing values, invalid quantities, and duplicate handling.
-6. Export `dbo.RetailCleaned` as `RetailCleaned.csv`.
+## Learning outcomes
 
-**Important:** The SQL script assumes the imported tables are named `dbo.[Year 2009 - 2010]` and `dbo.[Year 2010-2011]`, and that the customer field is named `Customer_ID`. Adjust these names if your import wizard creates different names.
+By completing this practice project, I practised:
+- Connecting SQL-based data preparation with Python analysis.
+- Cleaning and validating real-world transactional data.
+- Aggregating transaction-level records into customer-level metrics.
+- Understanding RFM scoring and rule-based customer segmentation.
+- Communicating analytical results through an interactive Power BI dashboard.
 
-### 3. Run Python
+## Tutorial acknowledgement
 
-1. Install Anaconda or Python with Jupyter.
-2. Install packages with `pip install -r requirements.txt`.
-3. Put the exported `RetailCleaned.csv` in the notebook's working directory.
-4. Run the notebook cells from top to bottom.
+This is a **learning project recreated for practice** while following the end-to-end tutorial by **Mansi Goel**. Credit and thanks to Mansi Goel for the tutorial guidance and project walkthrough. The implementation and files in this repository are shared as my learning exercise; please refer to the original tutorial for the teaching material.
 
-The supplied notebook reads the CSV with `header=None` and assigns column names itself. Export without headers to match that expectation. If you export with headers, update the notebook's `read_csv` call and column handling first.
+YouTube: https://www.youtube.com/@Mansi.goel.offical
 
-The notebook calculates RFM metrics, quintile scores, customer segments, a 90-day inactivity flag, and exports `EcommerceDashboardData.xlsx`.
+## Disclaimer
 
-### 4. Open the Power BI report
+This is an educational portfolio/practice project. “IKEA Gifting” is a fictional scenario and does not represent the real IKEA business. Any dashboard figures are derived from the public dataset and this project's processing choices; they are not real company results. The project should not be interpreted as an official IKEA analysis.
 
-The `.pbix` and `.pbit` are not included in this public-ready starter repository. Review `powerbi/README.md` before adding a report. If you add your own approved report, update its source path to your local `EcommerceDashboardData.xlsx` and refresh.
+---
 
-## RFM definitions
-
-- **Recency:** number of days since the customer's most recent purchase at the chosen snapshot date.
-- **Frequency:** number of distinct invoices/orders for the customer.
-- **Monetary:** total transaction value calculated as quantity multiplied by unit price.
-- **Churn flag:** customers with Recency greater than 90 days are flagged as churned/inactive for this analysis. This is a project rule, not a predictive churn model.
-
-Segments in the notebook: Champions, Loyal, At Risk, New, Needs Attention, and Lost.
-
-## Validation before publishing findings
-
-Do not copy numerical findings from the tutorial README without checking your own output. The supplied dashboard PDF appears to show 5,881 customers and approximately $17.4M revenue, but its segment table shows 22 Champions and 2,685 Loyal customers. The tutorial README states a different Champions share and revenue contribution. Reconcile the segment counts, scoring logic, and dashboard measures before publishing percentages or conclusions.
-
-Add your own validated findings here after reconciliation:
-
-- Total customers: [validated value]
-- Total revenue: [validated value and currency]
-- Churn/inactivity rate: [validated value]
-- Most valuable segment: [validated result]
-- One additional insight: [validated result]
-
-## Screenshots
-
-Add screenshots that you created and have permission to publish to `assets/`, then embed them here, for example:
-
-```markdown
-![Business overview dashboard](assets/business-overview.png)
-```
-
-Avoid uploading screenshots containing private paths, account information, or assets you do not have permission to redistribute.
-
-## Credits and disclaimer
-
-See [`docs/CREDITS_AND_ATTRIBUTION.md`](docs/CREDITS_AND_ATTRIBUTION.md). This is a tutorial-guided recreation; credit the original tutorial creator and the UCI dataset. Do not imply affiliation with IKEA or claim the tutorial's original design/work as your own.
-
-## License
-
-No license is applied to this repository yet. Because this is a tutorial-derived project containing third-party material, do not add an MIT or other open-source license until you have confirmed you have the rights to license every included component.
+*Built for learning and practising SQL, Python, customer analytics, RFM segmentation, and Power BI.*
