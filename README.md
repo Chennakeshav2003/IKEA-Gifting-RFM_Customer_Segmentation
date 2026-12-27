@@ -23,13 +23,17 @@ The project follows a typical data analytics workflow: understand a business pro
 
 ### Business Overview
 
-![Business Overview dashboard](assets/business-overview.png)
+<p align="center">
+<img src="Images/Overview_Page.png" width="900">
+</p>
 
 This page presents a high-level view of customer and revenue performance, with filters for time, country, customer segment, and churn status.
 
 ### RFM Analysis
 
-![RFM Analysis dashboard](assets/rfm-analysis.png)
+<p align="center">
+<img src="Images/Analysis_Page.png" width="900">
+</p>
 
 This page focuses on customer segments, segment-level performance, RFM score summaries, and churn trends.
 
