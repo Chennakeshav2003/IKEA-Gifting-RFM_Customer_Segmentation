@@ -1,6 +1,6 @@
 # IKEA Gifting — E-commerce Customer Analytics & RFM Segmentation
 
-An end-to-end **practice / tutorial recreation project** exploring customer behaviour and retention using **SQL Server, Python (Pandas), and Power BI**.
+An end-to-end **practice recreation project** exploring customer behaviour and retention using **SQL Server, Python (Pandas), and Power BI**.
 
 <p align="center">
 <img src="Images/Home_Page.png" width="900">
