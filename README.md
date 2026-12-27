@@ -2,6 +2,10 @@
 
 An end-to-end **practice / tutorial recreation project** exploring customer behaviour and retention using **SQL Server, Python (Pandas), and Power BI**.
 
+<p align="center">
+<img src="Images/Home_Page.png" width="900">
+</p>
+
 > **Project context:** “IKEA Gifting” is a fictional business scenario used for this learning project. This repository is not affiliated with, endorsed by, or representative of IKEA.
 
 ## Project at a glance
@@ -104,15 +108,21 @@ Please review the dataset's licence and attribution requirements on the UCI page
 
 ```text
 IKEA/
-├── README.md
-├── SQLQuery(1).sql
-├── IKEA RFM Segmentation.ipynb
-├── IKEA Dash Board.pbix
-├── IKEA Dash Board.pbit
-├── IKEA Project Theme.json
-└── assets/
+└── Dashboard/
+    ├── dashboard as pdf.pdf
+    └── power bi Dashboard.pbix
+└── Data/
+    ├── raw_dataset.zip
+    └── cleaned_dataset.zip
+└── Notebook/
+    ├── python_notebook.ipynb
+    └── SQL_query.sql
+└── images/
+    ├── home-page.png
     ├── business-overview.png
-    └── rfm-analysis.png
+    ├── rfm-analysis.png
+    └── ikea-logo.png
+└── README.md
 ```
 
 The structure above describes the key project artefacts. Your repository may contain additional files or use different folder names.
