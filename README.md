@@ -154,7 +154,7 @@ By completing this practice project, I practised:
 - Understanding RFM scoring and rule-based customer segmentation.
 - Communicating analytical results through an interactive Power BI dashboard.
 
-## Tutorial acknowledgement
+## Acknowledgement
 
 This is a **learning project recreated for practice** while following the end-to-end tutorial by **Mansi Goel**. Credit and thanks to Mansi Goel for the tutorial guidance and project walkthrough. The implementation and files in this repository are shared as my learning exercise; please refer to the original tutorial for the teaching material.
 
